@@ -1,0 +1,169 @@
+//1. Left Rotate an Array by K Positions Using Pointers
+/*#include <stdio.h>
+void reverse(int *s, int *e)
+{
+    while(s < e)
+    {
+        int t = *s;
+        *s = *e;
+        *e = t;
+        s++;
+        e--;
+    }
+}
+
+int main()
+{
+    int a[100], n, k, i;
+
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&a[i]);
+
+    scanf("%d",&k);
+
+    k = k % n;
+
+    reverse(a,a+k-1);
+    reverse(a+k,a+n-1);
+    reverse(a,a+n-1);
+
+    for(i=0;i<n;i++)
+        printf("%d ",a[i]);
+
+    return 0;
+}*/
+
+//2. Check Whether One Array is Circular Rotation of Another
+/*#include <stdio.h>
+
+int main()
+{
+    int a[100], b[100], n, i, j, k, found=0;
+
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&a[i]);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&b[i]);
+
+    for(i=0;i<n;i++)
+    {
+        if(a[0]==b[i])
+        {
+            found=1;
+            for(j=0;j<n;j++)
+            {
+                if(a[j]!=b[(i+j)%n])
+                {
+                    found=0;
+                    break;
+                }
+            }
+            if(found)
+                break;
+        }
+    }
+
+    if(found)
+        printf("Circular Rotation");
+    else
+        printf("Not Circular Rotation");
+
+    return 0;
+}*/
+
+//3. Move Negative Numbers Before Positive Numbers
+/*#include <stdio.h>
+
+int main()
+{
+    int a[100], n, *l, *r, t, i;
+
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&a[i]);
+
+    l=a;
+    r=a+n-1;
+
+    while(l<r)
+    {
+        while(*l<0)
+            l++;
+
+        while(*r>=0)
+            r--;
+
+        if(l<r)
+        {
+            t=*l;
+            *l=*r;
+            *r=t;
+        }
+    }
+
+    for(i=0;i<n;i++)
+        printf("%d ",a[i]);
+
+    return 0;
+}*/
+
+//remove duplicate elements 
+/*#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, j, k;
+
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&a[i]);
+
+    for(i=0;i<n;i++)
+    {
+        for(j=i+1;j<n;)
+        {
+            if(a[i]==a[j])
+            {
+                for(k=j;k<n-1;k++)
+                    a[k]=a[k+1];
+                n--;
+            }
+            else
+                j++;
+        }
+    }
+
+    printf("New Size = %d\n",n);
+
+    for(i=0;i<n;i++)
+        printf("%d ",a[i]);
+
+    return 0;
+}*/
+
+///find the misssing numbers from 1 to n
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, sum=0;
+
+    scanf("%d",&n);
+
+    for(i=0;i<n-1;i++)
+    {
+        scanf("%d",&a[i]);
+        sum+=a[i];
+    }
+
+    printf("%d",(n*(n+1))/2-sum);
+
+    return 0;
+}
